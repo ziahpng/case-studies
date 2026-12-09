@@ -7,13 +7,13 @@
 <meta name="claude:search" content="A product design portfolio with a landing page and two full case studies you can move between. Cursive World is a storybook handwriting game for kids; Sprout Banking is a desktop money planner built around one family's savings goal. Each case study walks through research, structure, screens, states and reflection with real screen images.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Edu+TAS+Beginner:wght@500;700&family=Betania+Patmos&family=Inria+Serif:wght@700&family=Krub:wght@300;400;500;600&family=Geist:wght@400&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Edu+TAS+Beginner:wght@500;700&family=Betania+Patmos&family=Inria+Serif:wght@700&family=Geist:wght@400&display=swap">
 <style>
 /* VOICE  a designer's portfolio: calm frame, each case study in its own product's world
    IDEA   a bound portfolio with tabbed sections: a quiet white cover, then each project printed in its own palette
    PICTURE landing: two large project cards that are the work itself; cases: hero art, laptop screens
    COLOUR landing white + ink; Cursive cream/brown/sky/apricot; Sprout cream/navy/pale blue/mint
-   TYPE   Inter for the frame; Edu TAS Beginner + Betania Patmos + Inter for Cursive; Inria Serif + Krub for Sprout
+   TYPE   Inter for the frame; Edu TAS Beginner + Betania Patmos + Inter for Cursive; Inria Serif + Inter for Sprout; Inter for all body copy
    LAYOUT 1200 content column, full-width bands; two columns collapse below 900, everything stacks below 600 */
 :root{color-scheme:light}
 *{box-sizing:border-box;min-width:0}
@@ -150,7 +150,7 @@ li+li{margin-top:6px}
 @media(max-width:600px){.cw .top nav div{display:none}.cw .habit{gap:10px}.cw .habit svg{width:44px;height:44px}.cw .shots,.cw .notes{grid-template-columns:minmax(0,1fr)}.cw .wfs{grid-template-columns:repeat(2,minmax(0,1fr))}.cw .map{grid-template-columns:minmax(0,1fr);gap:10px}.cw .map .h{display:none}.cw .map .v{height:14px}.cw .blob{padding:28px}}
 
 /* ---------- Sprout Banking ---------- */
-.sp{--line:#c8ddf5;--dash:rgba(40,87,170,.5);background:#fdfbf2;color:rgba(0,0,0,.85);font-family:Krub,system-ui,sans-serif}
+.sp{--line:#c8ddf5;--dash:rgba(40,87,170,.5);background:#fdfbf2;color:rgba(0,0,0,.85);font-family:Inter,system-ui,sans-serif}
 .sp .serif,.sp h1,.sp h2,.sp h3{font-family:"Inria Serif",Georgia,serif;font-weight:700;color:#01296e;line-height:1.12}
 .sp .lab{color:#01296e}.sp .lab b{color:#2857aa}
 .sp .cap{font-weight:600;font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:#2857aa}
