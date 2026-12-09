@@ -107,11 +107,17 @@ li+li{margin-top:6px}
 .cw .habit{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
 .cw .habit div{background:#f0c88b;border-radius:28px;aspect-ratio:1;display:grid;place-items:center;align-content:center;gap:16px;font-weight:600;box-shadow:0 6px 0 rgba(60,42,22,.12)}
 .cw .habit svg{width:72px;height:72px}
-.cw .map{display:grid;grid-template-columns:repeat(3,auto);justify-content:center;align-items:center;gap:0}
-.cw .map .n{justify-self:center;background:#f0c88b;border:1.5px solid #c3a270;border-radius:999px;padding:10px 22px;font-weight:600;text-align:center}
-.cw .map .core{white-space:nowrap;background:#6e7d51;color:#fff;border-radius:999px;padding:20px 32px;font-size:30px;position:relative}
-.cw .map .h{height:2px;background:#3c2a16;width:40px}
-.cw .map .v{width:2px;height:40px;background:#3c2a16;justify-self:center}
+.cw .map{display:grid;grid-template-columns:max-content 48px max-content 48px max-content;grid-template-rows:auto 48px auto 48px auto;justify-content:center;align-items:center}
+.cw .map *{min-width:auto}
+.cw .map .n{justify-self:center;white-space:nowrap;background:#f0c88b;border:1.5px solid #c3a270;border-radius:999px;padding:10px 22px;font-weight:600;text-align:center}
+.cw .map .core{justify-self:center;white-space:nowrap;background:#6e7d51;color:#fff;border-radius:999px;padding:12px 32px;font-size:30px;line-height:1.3}
+.cw .map .h{height:2px;width:100%;background:#3c2a16}
+.cw .map .v{width:2px;height:100%;background:#3c2a16;justify-self:center}
+@media(max-width:1240px){#cw04 .cols{grid-template-columns:minmax(0,1fr)!important}#cw04 .div{border-left:0;padding-left:0;border-top:1px solid var(--line);padding-top:32px}}
+
+
+
+
 .cw .flow{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .cw .step{background:rgba(240,200,139,.45);border:1.5px solid #c3a270;border-radius:16px;padding:16px 18px;font-weight:600;text-align:center;min-width:120px}
 .cw .arr{font-size:22px}
@@ -147,7 +153,7 @@ li+li{margin-top:6px}
 .cw .cwfoot{background:#58b0c8;color:#fff;padding:36px 0}
 .cw .cwfoot .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
 @media(max-width:900px){.cw .top .body{grid-template-columns:minmax(0,1fr)}.cw .shots{grid-template-columns:repeat(2,minmax(0,1fr))}.cw .band{padding:40px 28px}}
-@media(max-width:600px){.cw .top nav div{display:none}.cw .habit{gap:10px}.cw .habit svg{width:44px;height:44px}.cw .shots,.cw .notes{grid-template-columns:minmax(0,1fr)}.cw .wfs{grid-template-columns:repeat(2,minmax(0,1fr))}.cw .map{grid-template-columns:minmax(0,1fr);gap:10px}.cw .map>*{justify-self:center}.cw .map .h{display:none}.cw .map .v,.cw .map>span:empty{display:none}.cw .blob{padding:28px}}
+@media(max-width:600px){.cw .top nav div{display:none}.cw .habit{gap:10px}.cw .habit svg{width:44px;height:44px}.cw .shots,.cw .notes{grid-template-columns:minmax(0,1fr)}.cw .wfs{grid-template-columns:repeat(2,minmax(0,1fr))}.cw .map{grid-template-columns:minmax(0,1fr);grid-template-rows:none;gap:10px}.cw .map>*{grid-area:auto!important;justify-self:center}.cw .map .h,.cw .map .v{display:none}.cw .blob{padding:28px}}
 
 /* ---------- Sprout Banking ---------- */
 .sp{--line:#c8ddf5;--dash:rgba(40,87,170,.5);background:#fdfbf2;color:rgba(0,0,0,.85);font-family:Inter,system-ui,sans-serif}
@@ -297,13 +303,17 @@ li+li{margin-top:6px}
     </div></section>
 
   <section class="sec" id="cw04"><div class="lab"><b>04</b>The System Map</div>
-    <div class="cols" style="grid-template-columns:1.4fr 1fr;align-items:center">
+    <div class="cols" style="grid-template-columns:max-content minmax(0,1fr);align-items:center">
       <div class="map">
-        <span></span><span class="n">Storytelling</span><span></span>
-        <span></span><span class="v"></span><span></span>
-        <span class="n">Paper Practice</span><span style="display:flex;align-items:center"><i class="h"></i><span class="core edu">Cursive World</span><i class="h"></i></span><span class="n">Camera Feedback</span>
-        <span></span><span class="v"></span><span></span>
-        <span></span><span class="n">Progress</span><span></span>
+        <span class="n" style="grid-area:1/3">Storytelling</span>
+        <i class="v" style="grid-area:2/3"></i>
+        <span class="n" style="grid-area:3/1">Paper Practice</span>
+        <i class="h" style="grid-area:3/2"></i>
+        <span class="core edu" style="grid-area:3/3">Cursive World</span>
+        <i class="h" style="grid-area:3/4"></i>
+        <span class="n" style="grid-area:3/5">Camera Feedback</span>
+        <i class="v" style="grid-area:4/3"></i>
+        <span class="n" style="grid-area:5/3">Progress</span>
       </div>
       <div class="div"><h3 class="hand" style="font-size:36px">Scope</h3><p>Focus on guided handwriting practice, physical paper, camera submission, and story-based progression.</p>
         <h3 class="hand" style="font-size:36px;margin-top:24px">Ruled Out</h3><ul><li>Keyboard-based lessons</li><li>Entirely digital tracing</li><li>Unrelated educational subjects</li></ul></div>
