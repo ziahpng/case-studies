@@ -1,222 +1,509 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Cursive World — Case Study</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Betania+Patmos&family=Edu+TAS+Beginner:wght@500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ziah Rizo Portfolio</title>
+<meta name="claude:search" content="A product design portfolio with a landing page and two full case studies you can move between. Cursive World is a storybook handwriting game for kids; Sprout Banking is a desktop money planner built around one family's savings goal. Each case study walks through research, structure, screens, states and reflection with real screen images.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Edu+TAS+Beginner:wght@500;700&family=Betania+Patmos&family=Inria+Serif:wght@700&family=Krub:wght@300;400;500;600&family=Geist:wght@400&display=swap">
+<style>
+/* VOICE  a designer's portfolio: calm frame, each case study in its own product's world
+   IDEA   a bound portfolio with tabbed sections: a quiet white cover, then each project printed in its own palette
+   PICTURE landing: two large project cards that are the work itself; cases: hero art, laptop screens
+   COLOUR landing white + ink; Cursive cream/brown/sky/apricot; Sprout cream/navy/pale blue/mint
+   TYPE   Inter for the frame; Edu TAS Beginner + Betania Patmos + Inter for Cursive; Inria Serif + Krub for Sprout
+   LAYOUT 1200 content column, full-width bands; two columns collapse below 900, everything stacks below 600 */
+:root{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:#fff;color:#1e1e1e;font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+h1,h2,h3,p{margin:0}
+ul{margin:0;padding-left:1.15em}
+li+li{margin-top:6px}
+:focus-visible{outline:2px solid #2857aa;outline-offset:3px;border-radius:6px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 max(16px,5vw)}
+@media(min-width:1310px){.wrap{padding:0}}
+.view[hidden]{display:none}
+@media(prefers-reduced-motion:no-preference){.view{animation:in .35s ease both}}
+@keyframes in{from{opacity:0;transform:translateY(6px)}}
+
+/* ---------- site bar ---------- */
+.bar{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid rgba(30,30,30,.1)}
+.bar .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:56px}
+.bar .me{font-weight:600;font-size:17px;text-decoration:none}
+.bar nav{display:flex;gap:4px;flex-wrap:wrap}
+.bar nav a{text-decoration:none;font-size:14px;font-weight:500;padding:8px 12px;border-radius:999px;color:rgba(30,30,30,.7)}
+.bar nav a:hover{background:#f2f2f2;color:#1e1e1e}
+.bar nav a[aria-current]{background:#1e1e1e;color:#fff}
+
+/* ---------- landing ---------- */
+.home .hero{padding:clamp(48px,8vw,96px) 0 clamp(40px,6vw,72px)}
+.home h1{font-size:clamp(64px,11vw,128px);font-weight:700;letter-spacing:-.04em;line-height:.95}
+.home .intro{display:grid;gap:14px;margin-top:28px;max-width:640px}
+.home .role{font-size:clamp(22px,2.6vw,30px);font-weight:500;letter-spacing:-.01em}
+.home .intro p{font-size:19px;line-height:1.6;color:rgba(30,30,30,.7)}
+.home .lbl{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid rgba(30,30,30,.12);padding-bottom:16px;margin-bottom:28px}
+.home .lbl h2{font-size:20px;font-weight:600}
+.home .lbl span{font-size:15px;color:rgba(30,30,30,.55)}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;padding-bottom:120px}
+.card{display:flex;flex-direction:column;gap:20px;border-radius:28px;padding:40px 40px 36px;text-decoration:none;transition:transform .2s ease}
+.card:hover{transform:translateY(-4px)}
+.card .pic{height:clamp(220px,26vw,340px);display:grid;place-items:center}
+.card .pic img{max-height:100%;object-fit:contain}
+.card h3{font-size:40px;font-weight:700;letter-spacing:-.02em;line-height:1.05}
+.card p{font-size:17px;opacity:.88;margin-top:8px}
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.tags span{font-size:13px;font-weight:500;padding:6px 12px;border-radius:999px}
+.card .go{align-self:flex-end;font-weight:600;font-size:15px;padding:12px 20px;border-radius:999px}
+.c-cw{background:#58b0c8;color:#fff}.c-cw .tags span{background:rgba(255,255,255,.2)}.c-cw .go{background:#fff;color:#3c2a16}
+.c-sp{background:#e6f0fd;color:#01296e}.c-sp .tags span{background:#c8ddf5}.c-sp .go{background:#01296e;color:#fff}
+.foot{border-top:1px solid rgba(30,30,30,.12);padding:36px 0;font-size:14px;color:rgba(30,30,30,.6)}
+.foot .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.foot a{text-decoration:none}.foot a:hover{text-decoration:underline}
+
+/* ---------- shared case pieces ---------- */
+.lap{display:flex;flex-direction:column;align-items:center}
+.lap .dev{padding:10px;border-radius:14px;width:calc(100% - 8%)}
+.lap .dev img{border-radius:5px;width:100%;aspect-ratio:var(--ar,1440/1024);object-fit:cover}
+.lap .base{height:12px;width:100%;border-radius:0 0 10px 10px}
+.sec{padding:64px 0;border-top:1px solid var(--line)}
+.lab{display:flex;gap:20px;align-items:center;font-weight:600;font-size:17px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:36px}
+.cols{display:grid;gap:48px;align-items:start}
+.div{border-left:1px solid var(--line);padding-left:48px;align-self:stretch}
+.cols[style*="center"]>.div:not(.habit){display:flex;flex-direction:column;justify-content:center}
+.cols[style*="center"]>.habit{align-content:center}
+.next{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding:40px 0 96px}
+.next a{font-weight:600;text-decoration:none;padding:12px 20px;border-radius:999px}
+.dash{border:1.5px dashed var(--dash);border-radius:16px}
+@media(max-width:900px){.cols{grid-template-columns:minmax(0,1fr)!important}.div{border-left:0;padding-left:0;border-top:1px solid var(--line);padding-top:32px}}
+@media(max-width:600px){.bar .lg{display:none}.bar nav a{padding:7px 10px}.cards{grid-template-columns:minmax(0,1fr)}.card{padding:28px 24px}.sec{padding:44px 0}.lab{margin-bottom:24px;font-size:15px}}
+
+/* ---------- Cursive World ---------- */
+.cw{--line:rgba(121,121,121,.35);--dash:#c3a270;background:#f8f8f6;color:#3c2a16}
+.cw .hand{font-family:"Betania Patmos",cursive;font-weight:400;line-height:1.08}
+.cw .edu{font-family:"Edu TAS Beginner",cursive;font-weight:700}
+.cw .lab b{color:#6e7d51}
+.cw .top{background:#58b0c8;color:#fff;position:relative;padding-bottom:96px}
+.cw .top nav{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding:28px 0}
+.cw .top nav .edu{font-size:30px}
+.cw .top nav div{display:flex;gap:28px;flex-wrap:wrap}
+.cw .top nav button{font-weight:500;font-size:15px;color:#fff}
+.cw .top .body{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:32px;align-items:center}
+.cw .top h1{font-size:clamp(72px,10vw,136px);line-height:.88}
+.cw .top p{font-size:26px;font-weight:500;margin-top:20px}
+.cw .wave{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:70px}
+.cw .sec:first-of-type{border-top:0}
+.cw h2.hand{font-size:clamp(40px,5vw,64px)}
+.cw h3.hand{font-size:34px;margin-bottom:10px}
+.cw .body-t{font-size:17px}
+.cw .blob{background:rgba(240,200,139,.6);border-radius:999px;padding:40px 56px;text-align:center}
+.cw .blob span{font-size:clamp(34px,4.6vw,72px);white-space:nowrap}
+.cw .chip{display:inline-block;background:#f0c88b;border:1.5px solid #c3a270;border-radius:999px;padding:10px 26px;font-weight:600}
+.cw .habit{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.cw .habit div{background:#f0c88b;border-radius:28px;aspect-ratio:1;display:grid;place-items:center;align-content:center;gap:16px;font-weight:600;box-shadow:0 6px 0 rgba(60,42,22,.12)}
+.cw .habit svg{width:72px;height:72px}
+.cw .map{display:grid;grid-template-columns:repeat(3,auto);justify-content:center;align-items:center;gap:0}
+.cw .map .n{justify-self:center;background:#f0c88b;border:1.5px solid #c3a270;border-radius:999px;padding:10px 22px;font-weight:600;text-align:center}
+.cw .map .core{background:#6e7d51;color:#fff;border-radius:999px;padding:20px 32px;font-size:30px;position:relative}
+.cw .map .h{height:2px;background:#3c2a16;width:40px}
+.cw .map .v{width:2px;height:40px;background:#3c2a16;justify-self:center}
+.cw .flow{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.cw .step{background:rgba(240,200,139,.45);border:1.5px solid #c3a270;border-radius:16px;padding:16px 18px;font-weight:600;text-align:center;min-width:120px}
+.cw .arr{font-size:22px}
+.cw .outs{display:grid;gap:12px}
+.cw .outs span{border-radius:14px;padding:12px 26px;font-weight:600;text-align:center}
+.cw .notes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px;margin-top:20px;font-size:15px;max-width:640px;margin-left:auto}
+.cw .notes p{border-top:1.5px solid #797979;padding-top:10px;text-align:center}
+.cw .kitcard{background:#fff;border:1.5px solid #e2e2df;border-radius:16px;padding:20px;display:grid;gap:18px;color:#1a1a1a}
+.cw .kbtn{display:inline-block;border-radius:8px;padding:14px 24px;font-weight:500}
+.cw .dots{display:grid;grid-template-columns:repeat(6,22px);gap:8px}
+.cw .dots i,.cw .sw i{border-radius:50%;aspect-ratio:1;border:1px solid rgba(0,0,0,.15)}
+.cw .scale div{display:flex;justify-content:space-between;font-size:14px}
+.cw .scale span{color:#6b6b68}
+.cw .tiles{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}
+.cw .tile{width:56px;height:56px;border-radius:14px;background:rgba(240,200,139,.45);border:1px solid #c3a270;display:grid;place-items:center}
+.cw .tile svg{width:28px;height:28px}
+.cw .sw{display:grid;grid-template-columns:repeat(3,52px);gap:14px}
+.cw .aa{font-size:56px;line-height:1}
+.cw .shots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:48px 40px}
+.cw .shot .dev{background:#3c2a16}.cw .shot .base{background:#c3a270}
+.cw .shot h4{margin:16px 0 4px;font-size:18px;font-weight:600}
+.cw .shot p{font-size:15px;opacity:.75}
+.cw .wfs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;text-align:center;font-weight:600}
+.cw .wfs .dash{aspect-ratio:4/3;background:#fff;margin-bottom:10px}
+.cw .hard{display:grid;gap:28px}
+.cw .hard div{display:grid;grid-template-columns:56px minmax(0,1fr);gap:20px}
+.cw .hard .tile{margin:0}
+.cw .hard b{display:block;font-size:18px}
+.cw .band{background:#6e7d51;color:#fff;border-radius:40px;padding:56px 64px;margin:24px 0 0}
+.cw .band .lab{color:#fff;margin-bottom:16px}.cw .band .lab b{color:#cbc98e}
+.cw .band h4{font-size:20px;margin:0 0 12px}
+.cw .next a{background:#3c2a16;color:#fff}
+.cw .cwfoot{background:#58b0c8;color:#fff;padding:36px 0}
+.cw .cwfoot .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+@media(max-width:900px){.cw .top .body{grid-template-columns:minmax(0,1fr)}.cw .shots{grid-template-columns:repeat(2,minmax(0,1fr))}.cw .band{padding:40px 28px}}
+@media(max-width:600px){.cw .top nav div{display:none}.cw .habit{gap:10px}.cw .habit svg{width:44px;height:44px}.cw .shots,.cw .notes{grid-template-columns:minmax(0,1fr)}.cw .wfs{grid-template-columns:repeat(2,minmax(0,1fr))}.cw .map{grid-template-columns:minmax(0,1fr);gap:10px}.cw .map .h{display:none}.cw .map .v{height:14px}.cw .blob{padding:28px}}
+
+/* ---------- Sprout Banking ---------- */
+.sp{--line:#c8ddf5;--dash:rgba(40,87,170,.5);background:#fdfbf2;color:rgba(0,0,0,.85);font-family:Krub,system-ui,sans-serif}
+.sp .serif,.sp h1,.sp h2,.sp h3{font-family:"Inria Serif",Georgia,serif;font-weight:700;color:#01296e;line-height:1.12}
+.sp .lab{color:#01296e}.sp .lab b{color:#2857aa}
+.sp .cap{font-weight:600;font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:#2857aa}
+.sp .top{background:#e6f0fd;position:relative;padding-bottom:110px}
+.sp .top nav{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding:28px 0}
+.sp .brand{display:flex;align-items:center;gap:12px;font-family:"Inria Serif",serif;font-weight:700;font-size:24px;color:#01296e}
+.sp .brand img{width:40px;height:40px;border-radius:50%}
+.sp .top nav div{display:flex;gap:28px;flex-wrap:wrap}
+.sp .top nav button{font-weight:500;font-size:15px;color:#01296e}
+.sp .top .body{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:40px;align-items:center}
+.sp .top h1{font-size:clamp(64px,8vw,104px);line-height:.92}
+.sp .top p{font-size:21px;margin-top:24px}
+.sp .meta{display:flex;gap:32px;flex-wrap:wrap;margin-top:28px}
+.sp .meta b{display:block;font-family:"Inria Serif",serif;font-size:24px;color:#01296e}
+.sp .dev{background:#01296e}.sp .base{background:#c8ddf5}
+.sp .wave{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:70px}
+.sp .sec:first-of-type{border-top:0}
+.sp .tile{width:56px;height:56px;border-radius:16px;background:#e6f0fd;display:grid;place-items:center;flex:none}
+.sp .tile svg{width:26px;height:26px;color:#01296e}
+.sp .ans{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;margin:24px 0}
+.sp .ans h3{font-size:24px;margin:12px 0 6px}
+.sp .ans p{font-size:15px}
+.sp .note{color:#01296e;font-weight:500}
+.sp .prop{display:flex;gap:32px;align-items:center;background:#f0f9f6;border:1.5px solid #b6e2ce;border-radius:28px;padding:40px 48px}
+.sp .prop img{width:88px;height:88px;border-radius:50%;flex:none}
+.sp .prop h2{font-size:clamp(24px,2.8vw,34px);margin-top:10px}
+.sp .pill{display:inline-block;background:#e6f0fd;color:#01296e;border-radius:999px;padding:5px 12px;font-weight:600;font-size:13px}
+.sp .num{font-family:"Inria Serif",serif;font-size:28px;color:#c8ddf5;font-weight:700}
+.sp .grid{overflow-x:auto}
+.sp table{border-collapse:separate;border-spacing:6px;font-size:14px}
+.sp th{font-weight:600;color:#01296e;font-size:13px;line-height:1.2;padding:4px;vertical-align:bottom;width:96px}
+.sp th.f{background:#f0f9f6;border:1.5px solid #b6e2ce;border-bottom:0;border-radius:14px 14px 0 0;padding-top:10px}
+.sp th.f small{display:block;color:#4ca676;letter-spacing:.06em;font-size:11px;text-transform:uppercase}
+.sp td{text-align:center;height:38px}
+.sp td.f{background:#f0f9f6;border-left:1.5px solid #b6e2ce;border-right:1.5px solid #b6e2ce}
+.sp tr:last-child td.f{border-bottom:1.5px solid #b6e2ce;border-radius:0 0 14px 14px}
+.sp td.p{background:#e6f0fd;border-radius:10px;text-align:left;padding:0 14px;font-weight:600;color:#01296e;white-space:nowrap}
+.sp .y,.sp .n{display:inline-block;width:18px;height:18px;border-radius:50%}
+.sp .y{background:#01296e}.sp .n{border:1.5px solid rgba(40,87,170,.35)}
+.sp .legend{display:flex;gap:20px;font-size:13px;color:#01296e;margin:8px 0 24px;align-items:center}
+.sp .finds{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.sp .find{display:flex;gap:14px;background:#f0f9f6;border:1.5px solid #b6e2ce;border-radius:18px;padding:18px 20px}
+.sp .find i{flex:none;width:32px;height:32px;border-radius:50%;background:#b6e2ce;display:grid;place-items:center;font-style:normal;font-weight:600;color:#01296e}
+.sp .find small{color:#4ca676;font-weight:600;letter-spacing:.06em;text-transform:uppercase;font-size:11px}
+.sp .smap{display:grid;justify-items:center;gap:0}
+.sp .smap .root{background:#01296e;color:#fff;border-radius:999px;padding:12px 28px;font-weight:600}
+.sp .smap .stem{width:2px;height:30px;background:rgba(1,41,110,.6)}
+.sp .smap .kids{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));width:100%;border-top:2px solid rgba(1,41,110,.6)}
+.sp .smap .kids span{justify-self:center;margin-top:30px;background:#e6f0fd;border:1.5px solid #c8ddf5;border-radius:999px;padding:10px 20px;font-weight:600;color:#01296e;position:relative}
+.sp .smap .kids span::before{content:"";position:absolute;left:50%;top:-32px;width:2px;height:30px;background:rgba(1,41,110,.6)}
+.sp .smap .kids{border-image:linear-gradient(90deg,transparent 12.5%,rgba(1,41,110,.6) 12.5% 87.5%,transparent 87.5%) 1}
+.sp .wfs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-top:40px}
+.sp .wfs img{border:1px solid #c8ddf5;border-radius:10px;aspect-ratio:1440/1024;object-fit:cover;width:100%}
+.sp .wfs b,.sp .cap2{display:block;margin-top:10px;font-weight:600;color:#01296e}
+.sp .kit{background:#fff;border:1.5px solid #c8ddf5;border-radius:18px;padding:22px;display:grid;gap:18px;margin-top:14px}
+.sp .gap{display:flex;gap:12px}.sp .gap+.gap{margin-top:12px}
+.sp .gap i{flex:none;width:24px;height:24px;border-radius:50%;background:rgba(254,111,117,.15);color:#fe6f75;display:grid;place-items:center;font-style:normal;font-weight:600}
+.sp .gap b{display:block;color:#01296e}.sp .gap span{font-size:14px;opacity:.7}
+.sp .four{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:56px 80px}
+.sp .four h3{font-size:24px;margin:18px 0 4px 24px}.sp .four p{margin-left:24px}
+.sp .states{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:24px 20px}
+.sp .states img{border:1px solid #c8ddf5;border-radius:6px;aspect-ratio:1440/1024;object-fit:cover;width:100%}
+.sp .states span{display:block;font-size:12px;font-weight:500;color:#01296e;margin-top:8px;line-height:1.35}
+.sp .tag{display:inline-block;border-radius:999px;padding:5px 12px;font-weight:600;font-size:12px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:14px}
+.sp .big img{border:1px solid #c8ddf5;border-radius:12px;width:100%}
+.sp .lists ul{font-size:15px}
+.sp .result{color:#01296e;font-weight:500;margin-top:32px}
+.sp .wb{background:rgba(230,240,253,.5);border-radius:20px;padding:32px 36px;margin-top:40px}
+.sp .band{background:#01296e;color:#fff;border-radius:40px;padding:56px 64px;margin-top:24px}
+.sp .band h2{color:#fff;font-size:clamp(32px,3.6vw,44px)}
+.sp .band h4{font-size:20px;margin:0 0 12px;font-weight:600}
+.sp .band .lab{color:#fff;margin-bottom:16px}.sp .band .lab b{color:#b6e2ce}
+.sp .band ul,.sp .band p{color:rgba(255,255,255,.9)}
+.sp .band .div{border-color:rgba(255,255,255,.3)}
+.sp .next a{background:#01296e;color:#fff}
+.sp .spfoot{background:#e6f0fd;padding:36px 0;color:#01296e}
+.sp .spfoot .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+@media(max-width:900px){.sp .top .body{grid-template-columns:minmax(0,1fr)}.sp .ans{grid-template-columns:repeat(2,minmax(0,1fr))}.sp .wfs{grid-template-columns:repeat(2,minmax(0,1fr))}.sp .band{padding:40px 28px}.sp .finds{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.sp .top nav div{display:none}.sp .four{grid-template-columns:minmax(0,1fr)}.sp .prop{flex-direction:column;align-items:flex-start;padding:28px}.sp .smap .kids span{padding:8px 10px;font-size:13px}}
+</style>
 </head>
 <body>
-  <main class="case-study">
+<header class="bar"><div class="wrap">
+  <a class="me" href="#">Ziah Rizo</a>
+  <nav aria-label="Pages"><a href="#" data-r="home">Work</a><a href="#cursive-world" data-r="cursive-world">Cursive<span class="lg"> World</span></a><a href="#sprout-banking" data-r="sprout-banking">Sprout<span class="lg"> Banking</span></a></nav>
+</div></header>
 
-    <!-- Hero -->
-    <header class="hero">
-      <h1 class="hero__title">Cursive World</h1>
-      <p class="hero__tagline">Small letters, Big adventures</p>
-      <div class="hero__art">
-        <img src="images/hero-map.png" alt="Illustrated island map with a castle, volcano and winding path">
-      </div>
-    </header>
-
-    <!-- 01 -->
-    <section class="section section--grey section--01">
-      <h2 class="section__title">01  The Skill</h2>
-      <div class="skill">
-        <p class="lead">Keeping handwriting alive.</p>
-        <p class="body">Cursive is a form of handwriting that connects letters through continuous strokes. As children increasingly communicate through keyboards and digital devices, opportunities to practice cursive can become less common.</p>
-      </div>
-      <div class="split split--skill">
-        <div class="split__col">
-          <h3 class="subhead">Who still has it</h3>
-          <p class="small">Parents, grandparents, teachers, and older teens and young adults others who learned it in school.</p>
-        </div>
-        <img class="divider" src="images/icons/divider-130.svg" width="1" height="129.5" alt="">
-        <div class="split__col">
-          <h3 class="subhead">What goes when it goes</h3>
-          <p class="small">The ability to read handwritten records, connect with older generations through letters and develop a personal signature.</p>
-        </div>
-      </div>
+<!-- ================= LANDING ================= -->
+<main class="view home" id="v-home">
+  <div class="wrap">
+    <section class="hero">
+      <h1>Ziah Rizo</h1>
+      <div class="intro"><div class="role">Product design portfolio</div>
+        <p>Two case studies about everyday skills and everyday money: a storybook game that keeps cursive handwriting alive, and a desktop planner that helps one mom save for a trip home.</p></div>
     </section>
+    <div class="lbl"><h2>Selected work</h2><span>2 case studies</span></div>
+    <div class="cards">
+      <a class="card c-cw" href="#cursive-world">
+        <div class="pic"><img src="assets/cw_art.png" alt="Illustrated island with a castle, a volcano and a winding river"></div>
+        <div><h3>Cursive World</h3><p>Small letters, big adventures. A storybook game where kids learn cursive on real paper and the camera checks their work.</p></div>
+        <div class="tags"><span>Learning game</span><span>Kids</span><span>Handwriting</span></div>
+        <span class="go">View case study →</span>
+      </a>
+      <a class="card c-sp" href="#sprout-banking">
+        <div class="pic"><div class="lap" style="width:min(470px,100%)"><div class="dev" style="background:#01296e"><img src="assets/dash_default.jpg" alt="Sprout Banking dashboard"></div><div class="base" style="background:#c8ddf5"></div></div></div>
+        <div><h3>Sprout Banking</h3><p>A desktop financial planning experience centered on everyday decisions and meaningful savings goals.</p></div>
+        <div class="tags"><span>Desktop web app</span><span>Personal finance</span><span>Savings goals</span></div>
+        <span class="go">View case study →</span>
+      </a>
+    </div>
+  </div>
+  <footer class="foot"><div class="wrap"><span>© 2026 Ziah Rizo</span><span><a href="#cursive-world">Cursive World</a> · <a href="#sprout-banking">Sprout Banking</a></span></div></footer>
+</main>
 
-    <!-- 02 -->
-    <section class="section section--white section--02">
-      <h2 class="section__title">02  The Name and Two Adjectives</h2>
-      <p class="name">Cursive World</p>
-      <div class="adjectives">
-        <div>
-          <h3 class="subhead">Playful</h3>
-          <p class="tiny">Storybook world, friendly characters, and an adventure map makes practicing feel like a game</p>
-        </div>
-        <div>
-          <h3 class="subhead">Encouraging</h3>
-          <p class="tiny">Guided strokes, progress tracking, and positive feedback help children build confidence and keep going.</p>
-        </div>
+<!-- ================= CURSIVE WORLD ================= -->
+<main class="view cw" id="v-cursive-world" hidden>
+  <header class="top"><div class="wrap">
+    <nav><span class="edu">Cursive World</span><div>
+      <button data-go="cw01">The Skill</button><button data-go="cw04">System Map</button><button data-go="cw05">User Flow</button><button data-go="cw07">Walkthrough</button><button data-go="cw10">Reflection</button></div></nav>
+    <div class="body"><div><h1 class="edu">Cursive World</h1><p>Small letters, Big adventures</p></div>
+      <img src="assets/cw_art.png" alt="Illustrated island with a castle, a volcano and a winding river"></div>
+  </div>
+  <svg class="wave" viewBox="0 0 1440 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 34 C 220 70, 420 4, 720 30 C 1000 54, 1220 6, 1440 28 L1440 70 L0 70 Z" fill="#f8f8f6"/></svg></header>
+
+  <div class="wrap">
+  <section class="sec" id="cw01"><div class="lab"><b>01</b>The Skill</div>
+    <div class="cols" style="grid-template-columns:1.2fr 1fr 1fr">
+      <div><h2 class="hand">Keeping handwriting alive.</h2><p class="body-t" style="margin-top:20px">Cursive is a form of handwriting that connects letters through continuous strokes. As children increasingly communicate through keyboards and digital devices, opportunities to practice cursive can become less common.</p></div>
+      <div class="div"><h3 class="hand">Who still<br>has it</h3><p style="margin-top:14px">Parents, grandparents, teachers, and older teens and young adults, and others who learned it in school.</p></div>
+      <div class="div"><h3 class="hand">What goes<br>when it goes</h3><p style="margin-top:14px">The ability to read handwritten records, connect with older generations through letters and develop a personal signature.</p></div>
+    </div></section>
+
+  <section class="sec"><div class="lab"><b>02</b>The Name and Two Adjectives</div>
+    <div class="cols" style="grid-template-columns:1fr 1fr;align-items:center">
+      <div style="text-align:center"><div class="blob"><span class="edu">Cursive World</span></div><div style="display:flex;gap:20px;justify-content:center;margin-top:-22px"><span class="chip">Playful</span><span class="chip">Encouraging</span></div></div>
+      <div style="display:grid;gap:28px"><div><h3 class="hand" style="font-size:40px">Playful</h3><p class="body-t">Storybook world, friendly characters, and an adventure map makes practicing feel like a game</p></div>
+        <div><h3 class="hand" style="font-size:40px">Encouraging</h3><p class="body-t">Guided strokes, progress tracking, and positive feedback help children build confidence and keep going.</p></div></div>
+    </div></section>
+
+  <section class="sec"><div class="lab"><b>03</b>The Existing Habit</div>
+    <div class="cols" style="grid-template-columns:1fr 1.1fr;align-items:center">
+      <div><h2 class="hand" style="font-size:clamp(38px,4.4vw,54px)">The competition isn’t another app</h2><p class="body-t" style="margin-top:20px">Children can already communicate without learning connected handwriting. Cursive World uses technology to encourage physical writing rather than replacing it.</p></div>
+      <div class="div habit" id="habit"></div>
+    </div></section>
+
+  <section class="sec" id="cw04"><div class="lab"><b>04</b>The System Map</div>
+    <div class="cols" style="grid-template-columns:1.4fr 1fr;align-items:center">
+      <div class="map">
+        <span></span><span class="n">Storytelling</span><span></span>
+        <span></span><span class="v"></span><span></span>
+        <span class="n">Paper Practice</span><span style="display:flex;align-items:center"><i class="h"></i><span class="core edu">Cursive World</span><i class="h"></i></span><span class="n">Camera Feedback</span>
+        <span></span><span class="v"></span><span></span>
+        <span></span><span class="n">Progress</span><span></span>
       </div>
-    </section>
+      <div class="div"><h3 class="hand" style="font-size:40px">Scope</h3><p>Focus on guided handwriting practice, physical paper, camera submission, and story-based progression.</p>
+        <h3 class="hand" style="font-size:40px;margin-top:24px">Ruled Out</h3><ul><li>Keyboard-based lessons</li><li>Entirely digital tracing</li><li>Unrelated educational subjects</li></ul></div>
+    </div></section>
 
-    <!-- 03 -->
-    <section class="section section--grey section--03">
-      <h2 class="section__title">03  The Existing Habit</h2>
-      <div class="habit">
-        <p class="lead lead--stack">The competition<br>isn’t another app</p>
-        <p class="body">Children can already communicate without learning connected handwriting. Cursive World uses technology to encourage physical writing rather than replacing it.</p>
-      </div>
-      <img class="divider habit__divider" src="images/icons/divider-225.svg" width="1" height="225" alt="">
-      <ul class="habit__tiles" aria-label="Existing habits">
-        <li class="tile" style="left:316px; top:79px">Printing</li>
-        <li class="tile" style="left:477px; top:79px">Typing</li>
-        <li class="tile" style="left:394px; top:190px">Autocorrect</li>
-      </ul>
-    </section>
+  <section class="sec" id="cw05"><div class="lab"><b>05</b>The User Flow</div>
+    <p style="font-size:20px;font-weight:500;margin:-20px 0 28px">Learning one letter at a time</p>
+    <div class="flow"><span class="step">Map</span><span class="arr">→</span><span class="step">Choose Activity</span><span class="arr">→</span><span class="step">Learn Letter</span><span class="arr">→</span><span class="step">Practice (On Paper)</span><span class="arr">→</span><span class="step">Scan Writing</span><span class="arr">→</span>
+      <span class="outs"><span style="background:rgba(203,201,142,.6);border:1.5px solid #6e7d51">Success</span><span style="background:rgba(240,183,81,.6);border:1.5px solid #a77722">Try Again</span></span></div>
+    <div class="notes"><p>Communicate that the camera is checking the handwriting.</p><p>Guide the child toward submitting a readable image.</p></div></section>
 
-    <!-- 04 -->
-    <section class="section section--white section--04">
-      <h2 class="section__title">04  The System Map</h2>
-      <div class="diagram" aria-label="System map: Paper Practice feeds Cursive World, which feeds Camera Feedback; Storytelling above, Progress below">
-        <div class="node" style="left:116px; top:83px; width:104px; height:36px">Storytelling</div>
-        <div class="node node--two" style="left:26px; top:150px; width:76px; height:44px"><span style="width:68px">Paper Practice</span></div>
-        <div class="node node--core" style="left:122px; top:139px; width:90px; height:62px"><span style="width:60px">Cursive World</span></div>
-        <div class="node node--two" style="left:232px; top:150px; width:85px; height:44px"><span style="width:76px">Camera Feedback</span></div>
-        <div class="node" style="left:116px; top:221px; width:104px; height:36px">Progress</div>
+  <section class="sec"><div class="lab"><b>06</b>My Kit</div>
+    <div class="cols" style="grid-template-columns:260px 1fr 400px">
+      <div><h4 style="margin:0 0 16px;font-size:20px;font-weight:600">What I was given</h4>
+        <div class="kitcard"><div style="display:flex;gap:12px;flex-wrap:wrap"><span class="kbtn" style="background:#2b2b2b;color:#fff">Button</span><span class="kbtn" style="background:#fff;border:1.5px solid #e2e2df">Button</span></div>
+          <div class="dots" id="given"></div>
+          <div class="scale" id="scale"></div><p style="font-size:12px;color:#6b6b68">Every gap is one of these: 4pt base.</p></div></div>
+      <div class="div"><h4 style="margin:0;font-size:20px;font-weight:600">What I built</h4><div class="tiles" id="built"></div>
+        <ul><li>Activity Cards</li><li>Navigation</li><li>Progress Indicators</li><li>Rewards and Inventory</li></ul></div>
+      <div class="div"><h4 style="margin:0 0 16px;font-size:20px;font-weight:600">Type &amp; Color</h4>
+        <div style="display:flex;gap:40px;flex-wrap:wrap"><div style="display:grid;gap:20px"><div><span class="aa hand">Aa</span><small style="display:block;color:#797979">Betania Patmos</small></div><div><span class="aa" style="font-family:'Edu TAS Beginner'">Aa</span><small style="display:block;color:#797979">Edu TAS Beginner</small></div></div>
+        <div class="sw" id="mine"></div></div></div>
+    </div></section>
 
-        <img class="arrow" src="images/icons/arrow-right.svg" width="20.5" height="7.36396" alt="" style="left:102px; top:166.32px">
-        <img class="arrow" src="images/icons/arrow-right.svg" width="20.5" height="7.36396" alt="" style="left:212px; top:166.32px">
-        <img class="arrow" src="images/icons/arrow-down.svg" width="20.5" height="7.36396" alt="" style="left:157.75px; top:207.32px; transform:rotate(90deg)">
-        <img class="arrow" src="images/icons/arrow-up.svg" width="20.5" height="7.36396" alt="" style="left:157.75px; top:125.32px; transform:rotate(-90deg) scaleY(-1)">
-      </div>
-      <img class="divider" src="images/icons/divider-225.svg" width="1" height="225" alt="" style="position:absolute; left:350px; top:59px">
-      <div class="scope">
-        <h3 class="subhead">Scope</h3>
-        <p class="tiny">Focus on guided handwriting practice, physical paper, camera submission, and story-based progression.</p>
-        <h3 class="subhead scope__ruled">Ruled Out</h3>
-        <ul class="tiny bullets">
-          <li>Keyboard-based lessons</li>
-          <li>Entirely digital tracing</li>
-          <li>Unrelated educational subjects</li>
-        </ul>
-      </div>
-    </section>
+  <section class="sec" id="cw07"><div class="lab"><b>07</b>Product Walkthrough</div>
+    <p style="font-size:20px;font-weight:500;margin:-20px 0 36px">An adventure through the Enchanted Forest.</p>
+    <div class="shots" id="shots"></div></section>
 
-    <!-- 05 -->
-    <section class="section section--grey section--05">
-      <h2 class="section__title">05  The User Flow</h2>
-      <p class="kicker">Learning one letter at a time</p>
-      <ol class="diagram flow" aria-label="User flow">
-        <li class="node node--flow" style="left:26px; width:72px">Map</li>
-        <li class="node node--flow" style="left:117px; width:72px"><span style="width:55px">Choose Activity</span></li>
-        <li class="node node--flow" style="left:208px; width:72px"><span>Learn<br>Letter</span></li>
-        <li class="node node--flow" style="left:299px; width:71px"><span style="width:60px">Practice (<small>On Paper)</small></span></li>
-        <li class="node node--flow" style="left:389px; width:73px"><span style="width:55px">Scan Writing</span></li>
-        <li class="node node--outcome node--core" style="top:98px">Success</li>
-        <li class="node node--outcome" style="top:130px">Try Again</li>
-      </ol>
-      <img class="arrow" src="images/icons/arrow-right-short.svg" width="19.5" height="7.36396" alt="" style="left:98px; top:124.32px">
-      <img class="arrow" src="images/icons/arrow-right-short.svg" width="19.5" height="7.36396" alt="" style="left:189px; top:124.32px">
-      <img class="arrow" src="images/icons/arrow-right-short.svg" width="19.5" height="7.36396" alt="" style="left:280px; top:124.32px">
-      <img class="arrow" src="images/icons/arrow-right-short.svg" width="19.5" height="7.36396" alt="" style="left:370px; top:124.32px">
-      <div class="branch" style="top:112px">
-        <div class="branch__line" style="transform:rotate(-18.87deg) skewX(4.13deg)">
-          <img src="images/icons/arrow-branch-up.svg" width="49.9663" height="7.36396" alt="">
-        </div>
-      </div>
-      <div class="branch" style="top:128px">
-        <div class="branch__line" style="transform:rotate(18.87deg) scaleY(-1) skewX(-4.13deg)">
-          <img src="images/icons/arrow-branch-down.svg" width="49.9663" height="7.36396" alt="">
-        </div>
-      </div>
-      <img class="arrow" src="images/icons/brace.svg" width="15" height="65" alt="" style="left:418px; top:132px; transform:rotate(90deg)">
-      <p class="tiny note note--left">Communicate that the camera is checking the handwriting.</p>
-      <p class="tiny note note--right">Guide the child toward submitting a readable image.</p>
-    </section>
+  <section class="sec"><div class="cols" style="grid-template-columns:1.4fr 1fr">
+    <div><div class="lab" style="margin-bottom:8px"><b>08</b>Wireframes</div><p style="font-size:20px;font-weight:500;margin-bottom:28px">From structure to story</p>
+      <div class="wfs"><div><div class="dash"></div>Map</div><div><div class="dash"></div>Learn Letter</div><div><div class="dash"></div>Scan Writing</div><div><div class="dash"></div>Success</div></div></div>
+    <div class="div"><div class="lab"><b>09</b>The Hard Parts</div><div class="hard" id="hard"></div></div>
+  </div></section>
 
-    <!-- 06 -->
-    <section class="section section--white section--06">
-      <h2 class="section__title">06 My Kit</h2>
-      <div class="kit">
-        <div class="kit__col kit__col--given">
-          <h3 class="kit__head">What I was given</h3>
-        </div>
-        <img class="divider" src="images/icons/divider-159.svg" width="1" height="159" alt="">
-        <div class="kit__col kit__col--built">
-          <h3 class="kit__head">What I built</h3>
-          <div class="kit__icons">
-            <img src="images/icons/home.svg" width="25" height="25" alt="Home icon">
-            <img src="images/icons/icon.svg" width="21" height="21" alt="Map icon" style="margin-left:4px">
-            <img src="images/icons/vector.svg" width="19" height="16" alt="Camera icon" style="margin-left:6px">
-            <span class="kit__star"><img src="images/icons/star.svg" width="16.9454" height="16.1654" alt="Star icon"></span>
-            <span class="kit__pin">
-              <img src="images/icons/pin.svg" width="15.5" height="17.5" alt="Location icon">
-              <img class="kit__pin-dot" src="images/icons/pin-dot.svg" width="7.5" height="7.5" alt="">
-            </span>
-          </div>
-          <ul class="tiny bullets kit__list">
-            <li>Activity Cards</li>
-            <li>Navigation</li>
-            <li>Progress Indicators</li>
-            <li>Rewards and Inventory</li>
-          </ul>
-        </div>
-        <img class="divider" src="images/icons/divider-159.svg" width="1" height="159" alt="">
-        <div class="kit__col kit__col--type">
-          <h3 class="kit__head">Type &amp; Color</h3>
-          <div class="specimen specimen--betania" style="left:415px; top:86px">Aa</div>
-          <div class="specimen-label specimen--betania" style="left:418px; top:118px; width:39px">Betania<br>Patmos</div>
-          <div class="specimen specimen--edu" style="left:421px; top:152px">Aa</div>
-          <div class="specimen-label specimen--edu" style="left:418px; top:184px; width:37px">Edu TAS Beginner</div>
-          <ul class="swatches" aria-label="Color palette">
-            <li style="background:#6e7d51" title="#6E7D51"></li>
-            <li style="background:#cbc98e" title="#CBC98E"></li>
-            <li style="background:#f0b751" title="#F0B751"></li>
-            <li style="background:#58b0c8" title="#58B0C8"></li>
-            <li class="swatch--white" title="#FFFFFF"></li>
-            <li style="background:#000" title="#000000"></li>
-            <li style="background:#a77722" title="#A77722"></li>
-            <li style="background:#c3a270" title="#C3A270"></li>
-            <li style="background:#3c2a16" title="#3C2A16"></li>
-          </ul>
-        </div>
-      </div>
-    </section>
+  <section class="band" id="cw10"><div class="cols" style="grid-template-columns:1fr 1fr 1fr;align-items:center">
+    <div><div class="lab"><b>10</b>Outcome &amp; Reflection</div><h2 class="hand" style="font-size:clamp(34px,3.6vw,48px);color:#fff">A more confident cursive learner.</h2></div>
+    <div><h4>What I would measure</h4><ul><li>If children can complete a letter practice on their own</li><li>How often they continue to the next activity</li><li>Where they get stuck or need more support</li></ul></div>
+    <div class="div" style="border-color:rgba(255,255,255,.3)"><h4>What I would change</h4><ul><li>Test the instructions and camera workflow with children</li><li>Improve feedback for unclear writing</li><li>Add more variety in rewards and story progression</li></ul></div>
+  </div></section>
+  <div class="next"><a href="#" style="background:transparent;color:#3c2a16;padding-left:0">← All work</a><a href="#sprout-banking">Next: Sprout Banking →</a></div>
+  </div>
+  <footer class="cwfoot"><div class="wrap"><span class="edu" style="font-size:28px">Cursive World</span><span style="font-weight:500">Small letters, Big adventures</span></div></footer>
+</main>
 
-    <!-- 07 -->
-    <section class="section section--grey section--07">
-      <h2 class="section__title">07 Product Walkthrough</h2>
-      <p class="kicker">An adventure through the Enchanted Forest.</p>
-      <div class="walkthrough">
-        <img src="images/screens/title-screen.png" alt="Title screen">
-        <img src="images/screens/map-screen.png" alt="Map screen">
-        <img src="images/screens/entry-level-screen.png" alt="Entry level screen">
-        <img src="images/screens/choose-level-screen.png" alt="Choose level screen">
-        <img src="images/screens/progress-check-screen.png" alt="Progress check screen">
-        <img src="images/screens/start-screen.png" alt="Start screen">
-        <img src="images/screens/problem-screen.png" alt="Problem screen">
-        <img src="images/screens/learn-screen.png" alt="Learn screen">
-        <img src="images/screens/you-try-screen.png" alt="You try screen">
-        <img src="images/screens/camera-screen.png" alt="Camera screen">
-        <img src="images/screens/success-screen.png" alt="Success screen">
-      </div>
-    </section>
+<!-- ================= SPROUT BANKING ================= -->
+<main class="view sp" id="v-sprout-banking" hidden>
+  <header class="top"><div class="wrap">
+    <nav><span class="brand"><img src="assets/sprout_logo.png" alt="">Sprout Banking</span><div>
+      <button data-go="sp01">Her Goal</button><button data-go="sp04">Teardown</button><button data-go="sp07">Screens</button><button data-go="sp08">States</button><button data-go="sp11">Reflection</button></div></nav>
+    <div class="body"><div><h1>Sprout Banking</h1><p>A desktop financial planning experience centered on everyday decisions and meaningful savings goals.</p>
+      <div class="meta"><div><span class="cap">Persona</span><b>Evelyn</b></div><div><span class="cap">Goal</span><b>$8,000</b></div><div><span class="cap">Deadline</span><b>April 2027</b></div><div><span class="cap">Platform</span><b>Desktop</b></div></div></div>
+      <div class="lap"><div class="dev"><img src="assets/dash_default.jpg" alt="Sprout Banking dashboard"></div><div class="base"></div></div></div>
+  </div>
+  <svg class="wave" viewBox="0 0 1440 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 34 C 220 70, 420 4, 720 30 C 1000 54, 1220 6, 1440 28 L1440 70 L0 70 Z" fill="#fdfbf2"/></svg></header>
 
-    <!-- 08 -->
-    <section class="section section--white section--08">
-      <h2 class="section__title">08 Wireframes</h2>
-      <p class="kicker">From structure to story</p>
-    </section>
+  <div class="wrap">
+  <section class="sec" id="sp01"><div class="lab"><b>01</b>Her, the goal, and what makes it hard</div>
+    <div class="cols" style="grid-template-columns:400px 1fr">
+      <div><img src="assets/evelyn.jpg" alt="Evelyn" style="width:112px;height:112px;border-radius:50%;object-fit:cover"><h2 style="font-size:40px;margin:20px 0 16px">Who she is comes before anything about the app.</h2>
+        <p>Evelyn is a single mom who works 2 jobs in order to support her and her 3 kids. She works as an interpreter at her local hospital at night and is a teachers aid during the day at her children’s school.</p></div>
+      <div class="div"><span class="cap">My four answers from day one</span><div class="ans" id="ans"></div></div>
+    </div></section>
 
-    <!-- 09 -->
-    <section class="section section--grey section--09">
-      <h2 class="section__title">09 The Hard Parts</h2>
-    </section>
+  <section class="sec"><div class="lab"><b>02</b>What I am proposing</div>
+    <div class="prop"><img src="assets/sprout_logo.png" alt=""><div><span class="cap" style="color:#4ca676">The proposal · one sentence</span><h2>One desktop place where Evelyn can see what she can spend, whether April is still possible, and move money toward it.</h2></div></div>
+    <p class="cap" style="margin:36px 0 16px">What it does for her that the others do not</p>
+    <div class="cols" style="grid-template-columns:1fr 1fr"><div><h3 style="font-size:28px">Connected tasks</h3><p style="margin-top:8px">Budget, accounts, goal and transfer in one interface, so she never restarts her journey.</p></div>
+      <div class="div"><h3 style="font-size:28px">Honest status</h3><p style="margin-top:8px">It tells her when the numbers are incomplete or a save fails, instead of showing a confident balance.</p></div></div></section>
 
-    <!-- 10 -->
-    <section class="section section--white section--10">
-      <h2 class="section__title">10 Outcome &amp; Reflection</h2>
-      <p class="kicker">An adventure through the Enchanted Forest.</p>
-    </section>
+  <section class="sec"><div class="lab"><b>03</b>The hard parts</div><p style="font-size:18px;margin:-16px 0 28px">Each titled with the question it had to answer.</p>
+    <div class="cols" style="grid-template-columns:repeat(3,1fr)" id="hp"></div></section>
 
-  </main>
+  <section class="sec" id="sp04"><div class="lab"><b>04</b>The teardown</div>
+    <div class="cols" style="grid-template-columns:300px 1fr">
+      <div><h2 style="font-size:30px;margin-bottom:16px">Five products, six questions each</h2><p>Apps like Monarch are used for transactions and budgeting while apps like Intuit Quickbooks are used for goal setting. There are web apps for managing banking accounts or setting goals and budgets, but they are never grouped together in one.</p>
+        <p style="margin-top:14px">I asked five similar apps the same six questions. The two green columns are what none of them get right, and they became my two decisions.</p></div>
+      <div class="div"><div class="grid"><table id="td"></table></div>
+        <div class="legend"><span class="y"></span>Has it <span class="n" style="margin-left:8px"></span>Doesn’t</div>
+        <div class="finds"><div class="find"><i>1</i><div><small>Move money column</small><h3 style="font-size:22px">Connected tasks</h3><p style="font-size:15px">Only the bank can move money, and the bank doesn’t plan. So Sprout puts budget, accounts, goal and transfer in one place.</p></div></div>
+          <div class="find"><i>2</i><div><small>Sync status column</small><h3 style="font-size:22px">Honest status</h3><p style="font-size:15px">None of them tell you when a balance is out of date. So Sprout shows sync status and failed saves instead of a confident number.</p></div></div></div></div>
+    </div></section>
+
+  <section class="sec"><div class="lab"><b>05</b>The map and the shell</div>
+    <div class="cols" style="grid-template-columns:380px 1fr;align-items:center">
+      <div><h2 style="font-size:30px;margin-bottom:16px">Grayscale wireframes as the argument for a structure</h2><p>I explored three grayscale iterations of Dashboard, Accounts, Goal and Move. Staying grey kept the argument about structure: where things live, and how she moves between them.</p></div>
+      <div><div class="smap"><span class="root">App Shell</span><span class="stem"></span><div class="kids"><span>Dashboard</span><span>Accounts</span><span>Goal</span><span>Move</span></div></div>
+        <p style="text-align:center;font-size:15px;opacity:.75;margin-top:20px">The persistent navigation connects these tasks without requiring the user to restart their journey.</p></div>
+    </div>
+    <div class="wfs" id="wfs"></div><p style="font-size:15px;opacity:.75;margin-top:20px">The shell: persistent navigation that every screen sits inside.</p></section>
+
+  <section class="sec"><div class="lab"><b>06</b>The library</div>
+    <div class="cols" style="grid-template-columns:300px 1fr 1fr">
+      <h2 style="font-size:28px">What the starter gave me, and what it had no answer for.</h2>
+      <div class="div"><span class="cap">From the starter</span><h3 style="font-size:24px;margin:10px 0 8px">What the starter gave me</h3><p style="font-size:15px;opacity:.75">Ziah Rizo Design System, built on Figma’s Simple Design System.</p>
+        <div class="kit"><div style="display:flex;gap:20px;align-items:center;flex-wrap:wrap"><div><span style="font-family:'Inria Serif';font-weight:700;font-size:40px;color:#1e1e1e">Aa</span><small style="display:block;opacity:.6">Inria Serif</small></div><div><span style="font-family:Geist,sans-serif;font-size:40px;color:#1e1e1e">Aa</span><small style="display:block;opacity:.6">Geist</small></div>
+          <span style="background:#24467b;border:1px solid #7eb09b;color:#9cbbe7;border-radius:8px;padding:10px 16px;font-family:Geist,sans-serif">Button</span></div>
+          <div style="display:flex;gap:10px" id="sds"></div>
+          <p style="font-size:13px;font-weight:500;color:#01296e">236 color variables (light + dark) · 16 text styles · 41 size tokens · icon set</p>
+          <p style="font-size:13px;opacity:.7">Components: buttons, inputs, forms, cards, dialog, navigation, menu, tabs, tags, notification, pagination, avatars, calendar, tooltip.</p></div></div>
+      <div class="div"><span class="cap" style="color:#fe6f75">No answer</span><h3 style="font-size:24px;margin:10px 0 16px">What it had no answer for</h3><div id="gaps"></div><p style="font-size:14px;opacity:.7;margin-top:16px">So I built these myself as Sprout components.</p></div>
+    </div></section>
+
+  <section class="sec" id="sp07"><div class="lab"><b>07</b>One moment, four screens</div><p style="font-size:18px;margin:-16px 0 36px">Dashboard, accounts, goal, the move. In the order she meets them.</p>
+    <div class="four" id="four"></div></section>
+
+  <section class="sec" id="sp08"><div class="lab"><b>08</b>The states</div>
+    <div class="cols" style="grid-template-columns:280px 1fr 1fr">
+      <div><p>I built nineteen states. Two carry the argument: the bad month and the save that fails.</p><div class="serif" style="font-size:96px;line-height:1;margin-top:16px">19</div><span class="cap">Total states</span></div>
+      <div class="big"><span class="tag" style="background:#fdca55;color:#01296e">Bad month</span><img src="assets/dash_bad.jpg" alt="Dashboard in a bad month"><h3 style="font-size:20px;margin-top:14px">Dashboard · bad month</h3></div>
+      <div class="big"><span class="tag" style="background:#fe6f75;color:#fff">Failed save</span><img src="assets/move_failed.jpg" alt="Move screen after a failed save"><h3 style="font-size:20px;margin-top:14px">Move · the save that fails</h3></div>
+    </div>
+    <p style="font-size:15px;opacity:.75;margin:24px 0 32px">What she sees when the month goes wrong, and when the save does.</p>
+    <p class="cap" style="margin-bottom:16px">All nineteen</p><div class="states" id="states"></div></section>
+
+  <section class="sec"><div class="lab"><b>09</b>The fifth screen</div>
+    <div class="cols" style="grid-template-columns:260px 1fr auto 1fr;align-items:center">
+      <div><h2 style="font-size:28px;margin-bottom:14px">The fifth screen · machine-generated</h2><p>I gave Claude my file and a brief, and it built a Spending screen I never drew. Then I critiqued it, fixed my file, and ran it again.</p></div>
+      <div class="big"><span class="tag" style="background:#fdca55;color:#01296e">Version 1</span><img src="assets/fifth_v1.jpg" alt="Spending screen, version 1"><b class="cap2">What the machine built</b></div>
+      <div style="font-size:28px;color:#01296e">→</div>
+      <div class="big"><span class="tag" style="background:#b6e2ce;color:#01296e">Version 2</span><img src="assets/fifth_v2.jpg" alt="Spending screen, version 2"><b class="cap2">After I fixed my brief and my library</b></div>
+    </div>
+    <div class="cols lists" style="grid-template-columns:repeat(3,1fr);margin-top:44px">
+      <div><span class="cap" style="color:#fe6f75">What the machine got wrong</span><ul style="margin-top:12px"><li>Led with “72% on Needs” instead of how much she has left</li><li>No budget or plan to compare to, and nothing connected to $8,000 by April</li><li>Made up a mood check-in nobody asked for</li><li>Repeated $1,715 twice, and the donut repeated the list</li></ul></div>
+      <div class="div"><span class="cap">What that said about my file</span><ul style="margin-top:12px"><li>No status colors, so category colors got reused for good, bad and buttons</li><li>Pastel card backgrounds that don’t mean anything</li><li>No chart components, so the donut and bars were made from scratch</li><li>My brief never said the April part clearly enough</li></ul></div>
+      <div class="div"><span class="cap" style="color:#4ca676">Rules I added</span><ul style="margin-top:12px"><li>Category colors are only for categories. Good and bad get status colors.</li><li>If a number can be good or bad, show what it’s compared to</li><li>Sections follow the task, top to bottom</li><li>Only show each thing once</li></ul></div>
+    </div></section>
+
+  <section class="sec"><div class="lab"><b>10</b>The prototype</div>
+    <div class="cols" style="grid-template-columns:1fr 1.3fr;align-items:center">
+      <div><h2 style="font-size:28px;margin-bottom:12px">Working HTML prototype</h2><p>What I got into working HTML, and what broke on the way.</p><p style="margin-top:14px"><a href="https://claude.ai/artifact/BiLc4QZTuhdhYbdkkdgVwH" style="color:#2857aa;font-weight:600">Open the live prototype →</a></p></div>
+      <div><div class="lap"><div class="dev"><img src="assets/sp_proto.jpg" alt="The prototype dashboard running in a browser"></div><div class="base"></div></div><b class="cap2" style="text-align:center">Dashboard, running in HTML</b></div>
+    </div>
+    <div class="wb"><div class="cols lists" style="grid-template-columns:1fr 1fr">
+      <div><span class="cap" style="color:#4ca676">What worked</span><ul style="margin-top:12px"><li>All six screens in the nav: Dashboard, Accounts, Transactions, Move, Goals and Spending (week and month), plus Settings and Signed out</li><li>The overlays: credit score, adjust savings plan, edit deadline, account and goal pickers, split transaction</li><li>The Move form’s checks: over the limit, not enough available, and keeping $200 in checking, with “skip instead of fail”</li><li>Sync status (“Synced as of 5 seconds ago”) and goal status pills like “On time” or “2 months late”</li><li>Status colors for good, warning and bad, kept separate from category colors</li><li>Goal math by payday, so April 2027 updates as she changes her plan, and changes stay saved in the browser</li></ul></div>
+      <div class="div"><span class="cap" style="color:#fe6f75">What broke</span><ul style="margin-top:12px"><li>Saved demo data stuck in the browser, so an old trip deadline kept showing. I added a version check that resets it.</li><li>The edit-deadline choices drifted later each time. I anchored them to the original April 2027 plan.</li><li>My Figma frames were desktop only, so the HTML adds a bottom nav for phones and stacks the columns.</li></ul></div>
+    </div></div></section>
+
+  <section class="band" id="sp11"><div class="cols" style="grid-template-columns:1fr 1fr 1fr">
+    <div><div class="lab"><b>11</b>Reflection</div><h2>How I would know, and what I would change</h2></div>
+    <div><h4>How I would know</h4><p style="opacity:.75;margin-bottom:12px">I haven’t tested with users yet. If I did, I’d watch for three things:</p>
+      <ul><li><b>Speed:</b> how quickly she can tell if April is still possible.</li><li><b>Recovery:</b> whether she can fix a failed save and finish the transfer on her own.</li><li><b>Trust:</b> whether she still believes the balance when an account hasn’t synced.</li></ul></div>
+    <div class="div"><h4>What I would change</h4><ul><li>Show trip progress on the Spending screen, next to what’s left, so she can see what this month means for April.</li><li>Add status colors and the missing pieces to my library: a progress meter, an over/under pill, a sync badge and an inline alert.</li><li>Plan by paycheck instead of by month, so the main number is what’s left until payday.</li></ul></div>
+  </div></section>
+  <div class="next"><a href="#cursive-world" style="background:transparent;color:#01296e;padding-left:0">← Cursive World</a><a href="#">All work →</a></div>
+  </div>
+  <footer class="spfoot"><div class="wrap"><span class="serif" style="font-size:28px">Sprout Banking</span><span class="cap">Case study · Desktop web app</span></div></footer>
+</main>
+
+<script>
+{
+const ic={
+ pencil:'<path d="M21.17 6.81a1 1 0 0 0-3.99-3.99L3.84 16.17a2 2 0 0 0-.5.83l-1.32 4.35a.5.5 0 0 0 .62.62l4.35-1.32a2 2 0 0 0 .83-.5z"/><path d="m15 5 4 4"/>',
+ keyboard:'<rect x="2" y="5" width="20" height="14" rx="2"/><path d="M6 9h.01M10 9h.01M14 9h.01M18 9h.01M6 13h.01M18 13h.01M10 13h4M8 16h8"/>',
+ sparkles:'<path d="M9.94 15.5A2 2 0 0 0 8.5 14.06l-6.14-1.58a.5.5 0 0 1 0-.96L8.5 9.94A2 2 0 0 0 9.94 8.5l1.58-6.14a.5.5 0 0 1 .96 0L14.06 8.5A2 2 0 0 0 15.5 9.94l6.14 1.58a.5.5 0 0 1 0 .96L15.5 14.06a2 2 0 0 0-1.44 1.44l-1.58 6.14a.5.5 0 0 1-.96 0z"/><path d="M20 3v4M22 5h-4"/>',
+ home:'<path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/>',
+ map:'<path d="M14.1 5.9 9 3 3 6v15l6-3 6 3 6-3V3z"/><path d="M9 3v15M15 6v15"/>',
+ camera:'<path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3z"/><circle cx="12" cy="13" r="3"/>',
+ star:'<path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/>',
+ gear:'<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1A1.7 1.7 0 0 0 9 19.4a1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1A1.7 1.7 0 0 0 4.6 9a1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>',
+ user:'<path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>',
+ target:'<circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/>',
+ send:'<path d="M22 2 11 13M22 2l-7 20-4-9-9-4z"/>',
+ card:'<rect x="1" y="4" width="22" height="16" rx="2"/><path d="M1 10h22"/>',
+ pie:'<path d="M21.2 15.9A10 10 0 1 1 8 2.8"/><path d="M22 12A10 10 0 0 0 12 2v10z"/>'};
+const svg=(k,c='currentColor')=>`<svg viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ic[k]}</svg>`;
+const $=id=>document.getElementById(id);
+const lap=(src,alt,ar)=>`<div class="lap"><div class="dev"><img loading="lazy" src="assets/${src}.jpg" alt="${alt}"${ar?` style="--ar:${ar}"`:''}></div><div class="base"></div></div>`;
+
+/* Cursive World */
+$('habit').innerHTML=[['pencil','Printing'],['keyboard','Typing'],['sparkles','Autocorrect']].map(([k,l])=>`<div>${svg(k,'#1e1e1e')}<span>${l}</span></div>`).join('');
+$('given').innerHTML=['#ffffff','#f5f5f4','#e2e2df','#1a1a1a','#6b6b68','#ffffff','#2b2b2b','#454545','#e2e2df','#a5a5a2','#b3261e','#2e6b4f'].map(c=>`<i style="background:${c}"></i>`).join('');
+$('scale').innerHTML=[['Page title','30 / 36'],['Section heading','20 / 26'],['Body','16 / 24'],['Caption','13 / 18'],['Label','12 / 16']].map(([a,b])=>`<div><b style="font-weight:500">${a}</b><span>${b}</span></div>`).join('');
+$('built').innerHTML=['home','map','camera','star','gear'].map(k=>`<span class="tile">${svg(k,'#1e1e1e')}</span>`).join('');
+$('mine').innerHTML=['#6e7d51','#cbc98e','#f0b751','#58b0c8','#ffffff','#000000','#a77722','#c3a270','#3c2a16'].map(c=>`<i style="background:${c}"></i>`).join('');
+const cw=[['Title screen','Start, Account and Settings over the island map.'],['Adventure map','A numbered path where each cursive challenge moves the story forward.'],['Enchanted Forest','The first level, where she starts practicing letters.'],['Choose an activity','Capitals, lowercase, words or sentences, with stars for each.'],['Progress check','What she has mastered, and what is still ahead.'],['Meet the fairy','A friendly guide welcomes her to the adventure.'],['The problem','The flowers lost their magic. Learning the letter A brings them back.'],['Learn capital A','Follow the numbered strokes on your own paper.'],['Now you try','Write the letter on paper, then scan it.'],['Camera scan','A photo of the handwritten page gets checked.'],['Success','The flowers bloom again, and she moves on to the next stop.']];
+$('shots').innerHTML=cw.map(([t,d],i)=>{const n=String(i+1).padStart(2,'0');return `<div class="shot">${lap('cw_'+n,t,'874/402')}<h4>${n} — ${t}</h4><p>${d}</p></div>`}).join('');
+$('hard').innerHTML=[['pencil','How does she know what to do?','Numbered strokes, character dialogue, and simple instructions guide the child through each activity.'],['camera','What happens when the camera can’t read it?','Clear feedback and a simple way to retake the photo.'],['sparkles','How do I keep her motivated?','Each activity contributes to a larger story, giving children a reason to keep going.']].map(([k,q,a])=>`<div><span class="tile">${svg(k,'#1e1e1e')}</span><p><b>${q}</b>${a}</p></div>`).join('');
+
+/* Sprout Banking */
+$('ans').innerHTML=[['user','Who','A single mother of three who works two jobs.'],['target','Goal','Save $8,000 by April.'],['send','Why','Book a summer trip to her home country.'],['card','What makes it hard','Essential expenses come first, on her own income, against a fixed deadline.']].map(([k,t,d])=>`<div><span class="tile">${svg(k)}</span><h3>${t}</h3><p>${d}</p></div>`).join('');
+$('hp').innerHTML=[['pie','01','What can she actually spend this month?','Context about spending, not just a balance.','Budget'],['target','02','Is April still possible?','Savings progress measured against the deadline.','Goal status'],['card','03','Can she trust these numbers?','Whether account information is current and reliable.','Sync status']].map(([k,n,q,d,t],i)=>`<div${i?' class="div"':''}><div style="display:flex;gap:16px;align-items:center"><span class="tile">${svg(k)}</span><span class="num">${n}</span></div><h3 style="font-size:28px;margin:16px 0 8px">${q}</h3><p>${d}</p><span class="pill" style="margin-top:14px">${t}</span></div>`).join('');
+const prods=['Monarch','Intuit QuickBooks','YNAB','Rocket Money','Chase'];
+const qs=[['Budget + spending','YNYYN'],['Goal + deadline','YYYNN'],['All accounts','YNNYN'],['Move money','NNNNY',1],['Sync status','NNNNN',2],['Desktop','YYYNY']];
+$('td').innerHTML=`<thead><tr><th></th>${qs.map(([q,,f])=>`<th${f?' class="f"':''}>${f?`<small>Finding ${f}</small>`:''}${q}</th>`).join('')}</tr></thead><tbody>${prods.map((p,i)=>`<tr><td class="p">${p}</td>${qs.map(([q,a,f])=>`<td${f?' class="f"':''}><span class="${a[i]==='Y'?'y':'n'}" title="${p} · ${q}: ${a[i]==='Y'?'has it':'doesn’t'}"></span></td>`).join('')}</tr>`).join('')}</tbody>`;
+$('wfs').innerHTML=[['wf_dash','Dashboard'],['wf_acc','Accounts'],['wf_goal','Goal'],['wf_move','Move']].map(([f,n])=>`<div><img loading="lazy" src="assets/${f}.jpg" alt="${n} wireframe"><b>${n}</b></div>`).join('');
+$('sds').innerHTML=['#24467b','#14ae5c','#e8b931','#ec221f','#5a5a5a','#f5f5f5'].map(c=>`<i style="width:26px;height:26px;border-radius:50%;background:${c};border:1px solid rgba(0,0,0,.12)"></i>`).join('');
+$('gaps').innerHTML=[['Goal progress','no progress meter'],['Sync status','no status badge'],['Failed-save messages','no inline alert or banner'],['Balances and money amounts','no balance tile or amount input'],['Transactions','no table rows'],['Spending','no charts, only chart icons']].map(([a,b])=>`<div class="gap"><i>×</i><div><b>${a}</b><span>${b}</span></div></div>`).join('');
+$('four').innerHTML=[['dash_default','01','Dashboard','Where she starts: what she has and what she owes.'],['acc_default','02','Accounts','Where the money actually is.'],['goal_default','03','Goal','Is April still possible?'],['move_main','04','Move','Move money toward it.']].map(([f,n,t,d])=>`<div>${lap(f,t)}<h3>${n} — ${t}</h3><p>${d}</p></div>`).join('');
+$('states').innerHTML=[['dash_default','Dashboard · default'],['dash_good','Dashboard · a good month'],['dash_bad','Dashboard · a bad month'],['dash_first','Dashboard · first login'],['acc_default','Accounts · default'],['acc_loading','Accounts · loading'],['acc_failed','Accounts · failed to sync'],['acc_single','Accounts · a single account'],['acc_many','Accounts · many accounts'],['goal_default','Goal · default'],['goal_zero','Goal · zero progress'],['goal_ontrack','Goal · on track'],['goal_behind','Goal · behind'],['goal_met','Goal · goal met'],['move_empty','Move · empty'],['move_partial','Move · partially filled'],['move_validation','Move · validation error'],['move_failed','Move · save failed'],['move_destructive','Move · destructive confirm']].map(([f,l])=>`<div><img loading="lazy" src="assets/${f}.jpg" alt="${l}"><span>${l}</span></div>`).join('');
+
+/* router */
+const views={'':'home','cursive-world':'cursive-world','sprout-banking':'sprout-banking'};
+const titles={home:'Ziah Rizo Portfolio','cursive-world':'Cursive World · Ziah Rizo','sprout-banking':'Sprout Banking · Ziah Rizo'};
+function show(){const h=location.hash.slice(1);const v=views[h]||'home';
+  document.querySelectorAll('.view').forEach(el=>el.hidden=el.id!=='v-'+v);
+  document.querySelectorAll('.bar nav a').forEach(a=>a.dataset.r===v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+  document.title=titles[v];window.scrollTo(0,0);}
+addEventListener('hashchange',show);show();
+document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!b)return;const t=document.getElementById(b.dataset.go);if(t)t.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});});
+}
+</script>
 </body>
 </html>
