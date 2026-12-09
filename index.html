@@ -71,6 +71,9 @@ li+li{margin-top:6px}
 .lap .dev{padding:10px;border-radius:14px;width:calc(100% - 8%)}
 .lap .dev img{border-radius:5px;width:100%;aspect-ratio:var(--ar,1440/1024);object-fit:cover}
 .lap .base{height:12px;width:100%;border-radius:0 0 10px 10px}
+.phone{position:relative;background:#3c2a16;border-radius:30px;padding:10px 12px;box-shadow:0 10px 24px rgba(60,42,22,.18)}
+.phone img{width:100%;aspect-ratio:874/402;object-fit:cover;border-radius:20px}
+.phone::before{content:"";position:absolute;left:4px;top:50%;width:4px;height:34px;margin-top:-17px;border-radius:2px;background:rgba(255,255,255,.22)}
 .sec{padding:64px 0;border-top:1px solid var(--line)}
 .lab{display:flex;gap:20px;align-items:center;font-weight:600;font-size:17px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:36px}
 .cols{display:grid;gap:48px;align-items:start}
@@ -137,7 +140,6 @@ li+li{margin-top:6px}
 .cw .sw{display:grid;grid-template-columns:repeat(3,52px);gap:14px}
 .cw .aa{font-size:56px;line-height:1}
 .cw .shots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:48px 40px}
-.cw .shot .dev{background:#3c2a16}.cw .shot .base{background:#c3a270}
 .cw .shot h4{margin:16px 0 4px;font-size:18px;font-weight:600}
 .cw .shot p{font-size:15px;opacity:.75}
 .cw .wfs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;text-align:center;font-weight:600}
@@ -255,7 +257,7 @@ li+li{margin-top:6px}
     <div class="lbl"><h2>Case studies</h2><span>2 case studies</span></div>
     <div class="cards">
       <a class="card c-cw" href="#cursive-world">
-        <div class="pic"><div class="lap" style="width:min(470px,100%)"><div class="dev" style="background:#3c2a16"><img src="assets/cw_01.jpg" alt="Cursive World title screen" style="--ar:874/402"></div><div class="base" style="background:#c3a270"></div></div></div>
+        <div class="pic"><div class="phone" style="width:min(480px,100%)"><img src="assets/cw_01.jpg" alt="Cursive World title screen"></div></div>
         <div><h3>Cursive World</h3><p>Small letters, big adventures. A storybook game where kids learn cursive on real paper and the camera checks their work.</p></div>
         <div class="tags"><span>Learning game</span><span>Kids</span><span>Handwriting</span></div>
         <span class="go">View case study →</span>
@@ -489,7 +491,7 @@ $('scale').innerHTML=[['Page title','30 / 36'],['Section heading','20 / 26'],['B
 $('built').innerHTML=['home','map','camera','star','gear'].map(k=>`<span class="tile">${svg(k,'#1e1e1e')}</span>`).join('');
 $('mine').innerHTML=['#6e7d51','#cbc98e','#f0b751','#58b0c8','#ffffff','#000000','#a77722','#c3a270','#3c2a16'].map(c=>`<i style="background:${c}"></i>`).join('');
 const cw=[['Title screen','Start, Account and Settings over the island map.'],['Adventure map','A numbered path where each cursive challenge moves the story forward.'],['Enchanted Forest','The first level, where she starts practicing letters.'],['Choose an activity','Capitals, lowercase, words or sentences, with stars for each.'],['Progress check','What she has mastered, and what is still ahead.'],['Meet the fairy','A friendly guide welcomes her to the adventure.'],['The problem','The flowers lost their magic. Learning the letter A brings them back.'],['Learn capital A','Follow the numbered strokes on your own paper.'],['Now you try','Write the letter on paper, then scan it.'],['Camera scan','A photo of the handwritten page gets checked.'],['Success','The flowers bloom again, and she moves on to the next stop.']];
-$('shots').innerHTML=cw.map(([t,d],i)=>{const n=String(i+1).padStart(2,'0');return `<div class="shot">${lap('cw_'+n,t,'874/402')}<h4>${n} — ${t}</h4><p>${d}</p></div>`}).join('');
+$('shots').innerHTML=cw.map(([t,d],i)=>{const n=String(i+1).padStart(2,'0');return `<div class="shot"><div class="phone"><img loading="lazy" src="assets/cw_${n}.jpg" alt="${t}"></div><h4>${n} — ${t}</h4><p>${d}</p></div>`}).join('');
 $('hard').innerHTML=[['pencil','How does she know what to do?','Numbered strokes, character dialogue, and simple instructions guide the child through each activity.'],['camera','What happens when the camera can’t read it?','Clear feedback and a simple way to retake the photo.'],['sparkles','How do I keep her motivated?','Each activity contributes to a larger story, giving children a reason to keep going.']].map(([k,q,a])=>`<div><span class="tile">${svg(k,'#1e1e1e')}</span><p><b>${q}</b>${a}</p></div>`).join('');
 
 /* Sprout Banking */
