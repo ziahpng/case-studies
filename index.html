@@ -7,13 +7,13 @@
 <meta name="claude:search" content="A product design portfolio with a landing page and two full case studies you can move between. Cursive World is a storybook handwriting game for kids; Sprout Banking is a desktop money planner built around one family's savings goal. Each case study walks through research, structure, screens, states and reflection with real screen images.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Edu+TAS+Beginner:wght@500;700&family=Betania+Patmos&family=Inria+Serif:wght@700&family=Geist:wght@400&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Edu+TAS+Beginner:wght@500;600;700&family=Betania+Patmos&family=Inria+Serif:wght@700&family=Geist:wght@400&display=swap">
 <style>
 /* VOICE  a designer's portfolio: calm frame, each case study in its own product's world
    IDEA   a bound portfolio with tabbed sections: a quiet white cover, then each project printed in its own palette
    PICTURE landing: two large project cards that are the work itself; cases: hero art, laptop screens
    COLOUR landing white + ink; Cursive cream/brown/sky/apricot; Sprout cream/navy/pale blue/mint
-   TYPE   Inter for the frame; Edu TAS Beginner + Betania Patmos + Inter for Cursive; Inria Serif + Inter for Sprout; Inter for all body copy
+   TYPE   Inter for the frame; Edu TAS Beginner headings, Betania Patmos only for the Cursive World name, Inter body; Inria Serif + Inter for Sprout; Inter for all body copy
    LAYOUT 1200 content column, full-width bands; two columns collapse below 900, everything stacks below 600 */
 :root{color-scheme:light}
 *{box-sizing:border-box;min-width:0}
@@ -85,8 +85,8 @@ li+li{margin-top:6px}
 
 /* ---------- Cursive World ---------- */
 .cw{--line:rgba(121,121,121,.35);--dash:#c3a270;background:#f8f8f6;color:#3c2a16}
-.cw .hand{font-family:"Betania Patmos",cursive;font-weight:400;line-height:1.08}
-.cw .edu{font-family:"Edu TAS Beginner",cursive;font-weight:700}
+.cw .hand{font-family:"Edu TAS Beginner",cursive;font-weight:600;line-height:1.1}
+.cw .edu{font-family:"Betania Patmos",cursive;font-weight:400}
 .cw .lab b{color:#6e7d51}
 .cw .top{background:#58b0c8;color:#fff;position:relative;padding-bottom:96px}
 .cw .top nav{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding:28px 0}
@@ -94,7 +94,7 @@ li+li{margin-top:6px}
 .cw .top nav div{display:flex;gap:28px;flex-wrap:wrap}
 .cw .top nav button{font-weight:500;font-size:15px;color:#fff}
 .cw .top .body{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:32px;align-items:center}
-.cw .top h1{font-size:clamp(72px,10vw,136px);line-height:.88}
+.cw .top h1{font-size:clamp(60px,8.4vw,120px);line-height:1}
 .cw .top p{font-size:26px;font-weight:500;margin-top:20px}
 .cw .wave{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:70px}
 .cw .sec:first-of-type{border-top:0}
@@ -102,14 +102,14 @@ li+li{margin-top:6px}
 .cw h3.hand{font-size:34px;margin-bottom:10px}
 .cw .body-t{font-size:17px}
 .cw .blob{background:rgba(240,200,139,.6);border-radius:999px;padding:40px 56px;text-align:center}
-.cw .blob span{font-size:clamp(34px,4.6vw,72px);white-space:nowrap}
+.cw .blob span{font-size:clamp(28px,4vw,64px);white-space:nowrap}
 .cw .chip{display:inline-block;background:#f0c88b;border:1.5px solid #c3a270;border-radius:999px;padding:10px 26px;font-weight:600}
 .cw .habit{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
 .cw .habit div{background:#f0c88b;border-radius:28px;aspect-ratio:1;display:grid;place-items:center;align-content:center;gap:16px;font-weight:600;box-shadow:0 6px 0 rgba(60,42,22,.12)}
 .cw .habit svg{width:72px;height:72px}
 .cw .map{display:grid;grid-template-columns:repeat(3,auto);justify-content:center;align-items:center;gap:0}
 .cw .map .n{justify-self:center;background:#f0c88b;border:1.5px solid #c3a270;border-radius:999px;padding:10px 22px;font-weight:600;text-align:center}
-.cw .map .core{background:#6e7d51;color:#fff;border-radius:999px;padding:20px 32px;font-size:30px;position:relative}
+.cw .map .core{white-space:nowrap;background:#6e7d51;color:#fff;border-radius:999px;padding:20px 32px;font-size:30px;position:relative}
 .cw .map .h{height:2px;background:#3c2a16;width:40px}
 .cw .map .v{width:2px;height:40px;background:#3c2a16;justify-self:center}
 .cw .flow{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
@@ -324,7 +324,7 @@ li+li{margin-top:6px}
       <div class="div"><h4 style="margin:0;font-size:20px;font-weight:600">What I built</h4><div class="tiles" id="built"></div>
         <ul><li>Activity Cards</li><li>Navigation</li><li>Progress Indicators</li><li>Rewards and Inventory</li></ul></div>
       <div class="div"><h4 style="margin:0 0 16px;font-size:20px;font-weight:600">Type &amp; Color</h4>
-        <div style="display:flex;gap:40px;flex-wrap:wrap"><div style="display:grid;gap:20px"><div><span class="aa hand">Aa</span><small style="display:block;color:#797979">Betania Patmos</small></div><div><span class="aa" style="font-family:'Edu TAS Beginner'">Aa</span><small style="display:block;color:#797979">Edu TAS Beginner</small></div></div>
+        <div style="display:flex;gap:40px;flex-wrap:wrap"><div style="display:grid;gap:20px"><div><span class="aa" style="font-family:'Betania Patmos'">Aa</span><small style="display:block;color:#797979">Betania Patmos</small></div><div><span class="aa" style="font-family:'Edu TAS Beginner'">Aa</span><small style="display:block;color:#797979">Edu TAS Beginner</small></div></div>
         <div class="sw" id="mine"></div></div></div>
     </div></section>
 
