@@ -85,7 +85,7 @@ li+li{margin-top:6px}
 
 /* ---------- Cursive World ---------- */
 .cw{--line:rgba(121,121,121,.35);--dash:#c3a270;background:#f8f8f6;color:#3c2a16}
-.cw .hand{font-family:"Edu TAS Beginner",cursive;font-weight:600;line-height:1.1}
+.cw .hand{font-family:"Edu TAS Beginner",cursive;font-weight:600;line-height:1.1;text-wrap:balance}
 .cw .edu{font-family:"Betania Patmos",cursive;font-weight:400}
 .cw .lab b{color:#6e7d51}
 .cw .top{background:#58b0c8;color:#fff;position:relative;padding-bottom:96px}
@@ -98,8 +98,8 @@ li+li{margin-top:6px}
 .cw .top p{font-size:26px;font-weight:500;margin-top:20px}
 .cw .wave{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:70px}
 .cw .sec:first-of-type{border-top:0}
-.cw h2.hand{font-size:clamp(40px,5vw,64px)}
-.cw h3.hand{font-size:34px;margin-bottom:10px}
+.cw h2.hand{font-size:clamp(34px,4.2vw,54px)}
+.cw h3.hand{font-size:30px;margin-bottom:10px}
 .cw .body-t{font-size:17px}
 .cw .blob{background:rgba(240,200,139,.6);border-radius:999px;padding:40px 56px;text-align:center}
 .cw .blob span{font-size:clamp(28px,4vw,64px);white-space:nowrap}
@@ -147,7 +147,7 @@ li+li{margin-top:6px}
 .cw .cwfoot{background:#58b0c8;color:#fff;padding:36px 0}
 .cw .cwfoot .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
 @media(max-width:900px){.cw .top .body{grid-template-columns:minmax(0,1fr)}.cw .shots{grid-template-columns:repeat(2,minmax(0,1fr))}.cw .band{padding:40px 28px}}
-@media(max-width:600px){.cw .top nav div{display:none}.cw .habit{gap:10px}.cw .habit svg{width:44px;height:44px}.cw .shots,.cw .notes{grid-template-columns:minmax(0,1fr)}.cw .wfs{grid-template-columns:repeat(2,minmax(0,1fr))}.cw .map{grid-template-columns:minmax(0,1fr);gap:10px}.cw .map .h{display:none}.cw .map .v{height:14px}.cw .blob{padding:28px}}
+@media(max-width:600px){.cw .top nav div{display:none}.cw .habit{gap:10px}.cw .habit svg{width:44px;height:44px}.cw .shots,.cw .notes{grid-template-columns:minmax(0,1fr)}.cw .wfs{grid-template-columns:repeat(2,minmax(0,1fr))}.cw .map{grid-template-columns:minmax(0,1fr);gap:10px}.cw .map>*{justify-self:center}.cw .map .h{display:none}.cw .map .v,.cw .map>span:empty{display:none}.cw .blob{padding:28px}}
 
 /* ---------- Sprout Banking ---------- */
 .sp{--line:#c8ddf5;--dash:rgba(40,87,170,.5);background:#fdfbf2;color:rgba(0,0,0,.85);font-family:Inter,system-ui,sans-serif}
@@ -279,20 +279,20 @@ li+li{margin-top:6px}
   <section class="sec" id="cw01"><div class="lab"><b>01</b>The Skill</div>
     <div class="cols" style="grid-template-columns:1.2fr 1fr 1fr">
       <div><h2 class="hand">Keeping handwriting alive.</h2><p class="body-t" style="margin-top:20px">Cursive is a form of handwriting that connects letters through continuous strokes. As children increasingly communicate through keyboards and digital devices, opportunities to practice cursive can become less common.</p></div>
-      <div class="div"><h3 class="hand">Who still<br>has it</h3><p style="margin-top:14px">Parents, grandparents, teachers, and older teens and young adults, and others who learned it in school.</p></div>
-      <div class="div"><h3 class="hand">What goes<br>when it goes</h3><p style="margin-top:14px">The ability to read handwritten records, connect with older generations through letters and develop a personal signature.</p></div>
+      <div class="div"><h3 class="hand">Who still has it</h3><p style="margin-top:14px">Parents, grandparents, teachers, and older teens and young adults, and others who learned it in school.</p></div>
+      <div class="div"><h3 class="hand">What goes when it goes</h3><p style="margin-top:14px">The ability to read handwritten records, connect with older generations through letters and develop a personal signature.</p></div>
     </div></section>
 
   <section class="sec"><div class="lab"><b>02</b>The Name and Two Adjectives</div>
     <div class="cols" style="grid-template-columns:1fr 1fr;align-items:center">
       <div style="text-align:center"><div class="blob"><span class="edu">Cursive World</span></div><div style="display:flex;gap:20px;justify-content:center;margin-top:-22px"><span class="chip">Playful</span><span class="chip">Encouraging</span></div></div>
-      <div style="display:grid;gap:28px"><div><h3 class="hand" style="font-size:40px">Playful</h3><p class="body-t">Storybook world, friendly characters, and an adventure map makes practicing feel like a game</p></div>
-        <div><h3 class="hand" style="font-size:40px">Encouraging</h3><p class="body-t">Guided strokes, progress tracking, and positive feedback help children build confidence and keep going.</p></div></div>
+      <div style="display:grid;gap:28px"><div><h3 class="hand" style="font-size:36px">Playful</h3><p class="body-t">Storybook world, friendly characters, and an adventure map makes practicing feel like a game</p></div>
+        <div><h3 class="hand" style="font-size:36px">Encouraging</h3><p class="body-t">Guided strokes, progress tracking, and positive feedback help children build confidence and keep going.</p></div></div>
     </div></section>
 
   <section class="sec"><div class="lab"><b>03</b>The Existing Habit</div>
     <div class="cols" style="grid-template-columns:1fr 1.1fr;align-items:center">
-      <div><h2 class="hand" style="font-size:clamp(38px,4.4vw,54px)">The competition isn’t another app</h2><p class="body-t" style="margin-top:20px">Children can already communicate without learning connected handwriting. Cursive World uses technology to encourage physical writing rather than replacing it.</p></div>
+      <div><h2 class="hand">The competition isn’t another app</h2><p class="body-t" style="margin-top:20px">Children can already communicate without learning connected handwriting. Cursive World uses technology to encourage physical writing rather than replacing it.</p></div>
       <div class="div habit" id="habit"></div>
     </div></section>
 
@@ -305,8 +305,8 @@ li+li{margin-top:6px}
         <span></span><span class="v"></span><span></span>
         <span></span><span class="n">Progress</span><span></span>
       </div>
-      <div class="div"><h3 class="hand" style="font-size:40px">Scope</h3><p>Focus on guided handwriting practice, physical paper, camera submission, and story-based progression.</p>
-        <h3 class="hand" style="font-size:40px;margin-top:24px">Ruled Out</h3><ul><li>Keyboard-based lessons</li><li>Entirely digital tracing</li><li>Unrelated educational subjects</li></ul></div>
+      <div class="div"><h3 class="hand" style="font-size:36px">Scope</h3><p>Focus on guided handwriting practice, physical paper, camera submission, and story-based progression.</p>
+        <h3 class="hand" style="font-size:36px;margin-top:24px">Ruled Out</h3><ul><li>Keyboard-based lessons</li><li>Entirely digital tracing</li><li>Unrelated educational subjects</li></ul></div>
     </div></section>
 
   <section class="sec" id="cw05"><div class="lab"><b>05</b>The User Flow</div>
